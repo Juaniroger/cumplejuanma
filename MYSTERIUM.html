@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Restringido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTÉTICA MYSTERIUM: GREEN & BLACK --- */
+        
+        body {
+            /* Fuente principal elegante */
+            font-family: 'Poppins', sans-serif;
+            /* Fondo Negro Profundo */
+            background-color: #000000;
+            background-image: radial-gradient(circle at center, #0a1f0a 0%, #000000 70%);
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            /* Tarjeta negra con borde sutil */
+            background-color: #050505;
+            padding: 2.5rem;
+            border-radius: 15px;
+            /* Resplandor Verde Misterioso */
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+            border: 1px solid #1a331a;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Línea decorativa superior estilo escáner */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #00ff41;
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        h2 { 
+            color: #ffffff; 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        p.instruccion { 
+            color: #88aa88; /* Verde grisáceo apagado */
+            margin-bottom: 25px; 
+            font-size: 14px;
+        }
+
+        /* --- INPUT TIPO TERMINAL --- */
+        input {
+            padding: 15px;
+            width: 80%;
+            background-color: #000000;
+            border: 1px solid #333;
+            border-radius: 5px;
+            /* Fuente tipo código para la contraseña */
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 18px;
+            color: #00ff41; /* Texto verde neón */
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        input:focus {
+            border-color: #00ff41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+        }
+        
+        input::placeholder {
+            color: #2a4a2a;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: normal;
+            font-size: 14px;
+        }
+
+        /* --- BOTÓN ESTILO CIBER --- */
+        button {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background-color: transparent;
+            color: #00ff41;
+            border: 2px solid #00ff41;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        button:hover {
+            background-color: #00ff41;
+            color: #000000; /* Texto negro sobre fondo verde */
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+        }
+
+        #mensaje-error {
+            color: #ff3333; /* Rojo alerta */
+            margin-top: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        /* --- INVITACIÓN OCULTA --- */
+        #invitacion-container {
+            display: none;
+            border: 1px solid #00ff41;
+        }
+
+        .titulo-invitacion {
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .datos-evento {
+            background: rgba(0, 255, 65, 0.05); /* Fondo verde muy sutil */
+            padding: 20px;
+            border-left: 3px solid #00ff41;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .dato-item {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .icono { margin-right: 15px; filter: grayscale(100%); }
+
+        .mapa-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #fff;
+            background-color: #1a1a1a;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 50px;
+            transition: 0.3s;
+            border: 1px solid #333;
+        }
+        
+        .mapa-link:hover {
+            border-color: #00ff41;
+            color: #00ff41;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container" class="card">
+        <h2>System Locked</h2>
+        <p class="instruccion">
+            INGRESE CLAVE DE SEGURIDAD PARA ACCEDER A LA MISIÓN.
+        </p>
+        
+        <p style="font-weight: 600; color: #fff; margin-bottom: 15px; font-size: 18px;">
+            ¿Cuál es el apodo del cumpleañero/a?
+        </p>
+        
+        <input type="text" id="respuestaUsuario" placeholder="Escribir clave...">
+        
+        <button onclick="verificarRespuesta()">Desencriptar</button>
+        <p id="mensaje-error"></p>
+    </div>
+
+    <div id="invitacion-container" class="card">
+        <h2 class="titulo-invitacion">ACCESO CONCEDIDO</h2>
+        <p style="color: #bbb;">Has desbloqueado la información del evento.</p>
+        
+        <div class="datos-evento">
+            <div class="dato-item">
+                <span class="icono">📅</span> 
+                <span><strong>FECHA:</strong> Sábado 25 de Octubre</span>
+            </div>
+            <div class="dato-item">
+                <span class="icono">⏰</span> 
+                <span><strong>HORA:</strong> 22:00 HS</span>
+            </div>
+            <div class="dato-item">
+                <span class="icono">📍</span> 
+                <span><strong>LUGAR:</strong> Calle Falsa 123, CABA</span>
+            </div>
+        </div>
+
+        <p style="font-family: 'Share Tech Mono'; font-size: 14px; color: #00ff41;">
+            > INITIATING PARTY PROTOCOL...<br>
+            > STATUS: CONFIRMED
+        </p>
+        
+        <a href="https://goo.gl/maps/tulink" target="_blank" class="mapa-link">Ver Ubicación GPS</a>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN
+        const RESPUESTA_CORRECTA = "nacho"; // Pon aquí la respuesta (minúsculas)
+
+        // Lógica
+        document.getElementById("respuestaUsuario").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") verificarRespuesta();
+        });
+
+        function verificarRespuesta() {
+            let entrada = document.getElementById("respuestaUsuario").value;
+            entrada = entrada.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            
+            const cajaQuiz = document.getElementById("quiz-container");
+            const cajaInvitacion = document.getElementById("invitacion-container");
+            const errorMsg = document.getElementById("mensaje-error");
+
+            if (entrada === RESPUESTA_CORRECTA) {
+                cajaQuiz.style.display = "none";
+                cajaInvitacion.style.display = "block";
+                cajaInvitacion.style.animation = "fadeIn 1s"; // Animación simple
+            } else {
+                errorMsg.innerHTML = "> ERROR: CLAVE INCORRECTA <br> ACCESO DENEGADO";
+                // Pequeña vibración visual
+                cajaQuiz.animate([
+                    { transform: 'translateX(-5px)' },
+                    { transform: 'translateX(5px)' },
+                    { transform: 'translateX(0px)' }
+                ], { duration: 200 });
+            }
+        }
+    </script>
+
+</body>
+</html>
